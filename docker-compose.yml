@@ -1,0 +1,21 @@
+services:
+  geoforge:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      GEOFORGE_DATA_DIR: /srv/geoforge/data
+      GEOFORGE_DB: /srv/geoforge/catalog/catalog.sqlite3
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      SMTP_FROM: ${SMTP_FROM:-}
+      PUBLIC_BASE_URL: ${PUBLIC_BASE_URL:-http://127.0.0.1:8000}
+    volumes:
+      - geoforge_data:/srv/geoforge/data
+      - geoforge_catalog:/srv/geoforge/catalog
+    restart: unless-stopped
+volumes:
+  geoforge_data:
+  geoforge_catalog:
